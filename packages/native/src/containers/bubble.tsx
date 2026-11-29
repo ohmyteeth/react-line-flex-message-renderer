@@ -83,7 +83,7 @@ export const Bubble = ({
               // paddings stack (this wrapper's 20px plus the body Box's own), roughly doubling the gap.
               ...(hasHero && size !== "micro" && Styles.bodyWithHero),
               ...(hasFooter && Styles.bodyWithFooter),
-              ...(!body.paddingAll && Styles.withPadding),
+              ...((!body.paddingAll && !body.paddingBottom && !body.paddingEnd && !body.paddingStart && !body.paddingTop) && Styles.withPadding),
               backgroundColor: styles?.body?.backgroundColor ?? "#fff",
             }}
           >
