@@ -13,7 +13,7 @@ import {
 } from "@ohmyteeth/line-flex-message-renderer-core";
 import React from "react";
 import { TouchableOpacity, View, type ViewStyle } from "react-native";
-import { ParentFlexDirectionProvider, useParentFlexDirection } from "../hooks/useParentFlexDirection.js";
+import { InheritedFlexConfiguration, useInheritedFlexDirection } from "../hooks/useInheritedFlexConfiguration.js";
 import { useDebugMode } from "../context/debug.js";
 
 export const Box = ({
@@ -51,7 +51,7 @@ export const Box = ({
       onClick?.(action);
     }
   };
-  const parentDirection = useParentFlexDirection();
+  const parentDirection = useInheritedFlexDirection();
   const isDebugMode = useDebugMode();
   const ownDirection = layout === "vertical" ? "column" : "row";
   const getFlexValue = (flex?: number) => {
@@ -122,22 +122,22 @@ export const Box = ({
   if (action) {
     return (
       <TouchableOpacity style={containerStyle} onPress={handleClick}>
-        <ParentFlexDirectionProvider direction={ownDirection}>
+        <InheritedFlexConfiguration layout={layout} direction={ownDirection}>
           {contents.map((content, i) => (
             <React.Fragment key={i}>{renderComponent(content, onClick)}</React.Fragment>
           ))}
-        </ParentFlexDirectionProvider>
+        </InheritedFlexConfiguration>
       </TouchableOpacity>
     );
   }
 
   return (
     <View style={containerStyle}>
-      <ParentFlexDirectionProvider direction={ownDirection}>
+      <InheritedFlexConfiguration layout={layout} direction={ownDirection}>
         {contents.map((content, i) => (
           <React.Fragment key={i}>{renderComponent(content, onClick)}</React.Fragment>
         ))}
-      </ParentFlexDirectionProvider>
+      </InheritedFlexConfiguration>
     </View>
   );
 };

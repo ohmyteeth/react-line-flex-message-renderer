@@ -11,7 +11,7 @@ import React from "react";
 import { useDebugMode } from "../context/debug.js";
 import { Text as RNText, TouchableOpacity, type TextStyle, type ViewStyle } from "react-native";
 import { MarginSizeProvider } from "../hooks/useInheritedMarginSize.js";
-import { useParentFlexDirection } from "../hooks/useParentFlexDirection.js";
+import { useInheritedFlexDirection } from "../hooks/useInheritedFlexConfiguration.js";
 
 export const Text = ({
   text,
@@ -38,7 +38,7 @@ export const Text = ({
   action,
   onClick,
 }: TextComponent & { onClick?: ClickHandler | undefined }) => {
-  const parentDirection = useParentFlexDirection();
+  const parentDirection = useInheritedFlexDirection();
   const isDebugMode = useDebugMode();
   const handleClick = () => {
     if (action) {
