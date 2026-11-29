@@ -82,6 +82,7 @@ export const Text = ({
     // shrink to fit whatever space its siblings left behind and instead overflows past the card edge.
     // Skipped when `flex` is explicitly set, since that case is already fully handled above.
     ...((align === "center" || align === "end") && flex === undefined ? { flexShrink: 1 } : {}),
+    ...(wrap && parentDirection === "row" && flex === undefined ? { flexShrink: 1 } : {}),
     ...(isDebugMode ? { borderColor: "red", borderWidth: 1 } : {}),
   };
 
