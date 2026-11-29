@@ -296,3 +296,36 @@ export const getBorderRadius = (size?: CornerRadius) => {
       return size;
   }
 };
+
+type FlexStyles = {
+  flexGrow: number | undefined;
+  flexShrink: number | undefined;
+  flexBasis: number | "auto" | `${number}%` | undefined;
+};
+
+export const getFlexStyles = (opts: {
+  flex: number | undefined,
+  layout?: "baseline" | "horizontal" | "vertical",
+  direction?: "row" | "column",
+}): FlexStyles => {
+  const { flex, layout, direction } = opts;
+
+  if (flex !== undefined) {
+    return flex === 0 ?
+      { flexGrow: 0, flexShrink: 1, flexBasis: "auto" } :
+      { flexGrow: flex, flexShrink: 1, flexBasis: direction === "column" ? "auto" : 0 };
+  }
+
+  switch (layout) {
+    case "horizontal":
+      return { flexGrow: 1, flexShrink: 0, flexBasis: "auto" };
+
+    case "vertical":
+      return { flexGrow: 0, flexShrink: 0, flexBasis: "auto" };
+
+    case "baseline":
+      return { flexGrow: 0, flexShrink: 0, flexBasis: "auto" };
+  }
+
+  return { flexGrow: 0, flexShrink: 0, flexBasis: "auto" };
+}

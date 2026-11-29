@@ -3,6 +3,7 @@ import {
   getActualSize,
   getBorderRadius,
   getBorderWidth,
+  getFlexStyles,
   getMarginSize,
   getOffset,
   getPaddingSize,
@@ -13,7 +14,7 @@ import {
 } from "@ohmyteeth/line-flex-message-renderer-core";
 import React from "react";
 import { TouchableOpacity, View, type ViewStyle } from "react-native";
-import { InheritedFlexConfiguration, useInheritedFlexDirection } from "../hooks/useInheritedFlexConfiguration.js";
+import { InheritedFlexConfiguration, useInheritedFlexDirection, useInheritedFlexLayout } from "../hooks/useInheritedFlexConfiguration.js";
 import { useDebugMode } from "../context/debug.js";
 
 export const Box = ({
@@ -52,17 +53,9 @@ export const Box = ({
     }
   };
   const parentDirection = useInheritedFlexDirection();
+  const parentLayout = useInheritedFlexLayout();
   const isDebugMode = useDebugMode();
   const ownDirection = layout === "vertical" ? "column" : "row";
-  const getFlexValue = (flex?: number) => {
-    if (action?.type) {
-      return { flexGrow: 1, flexShrink: 0 };
-    }
-
-    if (flex === undefined) return undefined;
-
-    return flex === 0 ? { flexShrink: 1 } : { flexShrink: 1 };
-  };
 
   const containerStyle: ViewStyle = {
     ...(layout === "baseline"
@@ -70,18 +63,7 @@ export const Box = ({
       : layout === "horizontal"
         ? { flexDirection: "row", columnGap: getActualSize(getSpacingSize(spacing)) }
         : { flexDirection: "column", rowGap: getActualSize(getSpacingSize(spacing)) }),
-    // flexBasis of 0 only makes sense along the parent's main axis when that axis has a definite total to
-    // distribute — true for "row" parents here (bubble width is always fixed), but not for "column"
-    // parents (bubble height is always auto/content-driven). In a "column" parent, flexBasis:0 makes this
-    // box contribute nothing to that auto-height calculation, collapsing the whole ancestor chain to 0.
-    ...(flex !== undefined
-      ? {
-        flexGrow: flex === 0 ? 0 : flex,
-        flexShrink: 0,
-        flexBasis: flex === 0 || parentDirection === "column" ? "auto" : 0,
-      }
-      : getFlexValue(flex)
-    ),
+    ...getFlexStyles({ flex, layout: parentLayout, direction: parentDirection }),
     width: getActualSize(width) ?? (layout === "baseline" ? "100%" : undefined),
     maxWidth: getActualSize(maxWidth),
     height: getActualSize(height),
