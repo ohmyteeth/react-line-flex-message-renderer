@@ -177,7 +177,7 @@ const Styles = StyleSheet.create({
     padding: 20,
   },
   bodyWithHero: {
-    padding: 20,
+    // none
   },
   bodyWithFooter: {
     paddingBottom: 10,
