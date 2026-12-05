@@ -6,7 +6,7 @@ import {
   type IconComponent,
 } from "@ohmyteeth/line-flex-message-renderer-core";
 import { Image, View } from "react-native";
-import { useParentFlexDirection } from "../hooks/useParentFlexDirection.js";
+import { useInheritedFlexDirection } from "../hooks/useInheritedFlexConfiguration.js";
 import { useDebugMode } from "../context/debug.js";
 
 export const Icon = ({
@@ -21,7 +21,7 @@ export const Icon = ({
   scaling,
   aspectRatio,
 }: IconComponent) => {
-  const parentDirection = useParentFlexDirection();
+  const parentDirection = useInheritedFlexDirection();
   const isDebugMode = useDebugMode();
   // getIconSize(undefined) returns undefined; without this fallback an unsized icon renders at its source's native pixel size.
   const width = getActualSize(getIconSize(size ?? "md"));

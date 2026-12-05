@@ -8,7 +8,7 @@ import {
 } from "@ohmyteeth/line-flex-message-renderer-core";
 import { Image as RNImage, TouchableOpacity, View } from "react-native";
 import { useDebugMode } from "../context/debug.js";
-import { useParentFlexDirection } from "../hooks/useParentFlexDirection.js";
+import { useInheritedFlexDirection } from "../hooks/useInheritedFlexConfiguration.js";
 
 export const Image = ({
   url,
@@ -29,7 +29,7 @@ export const Image = ({
   action,
   onClick,
 }: ImageComponent & { onClick?: ClickHandler | undefined }) => {
-  const parentDirection = useParentFlexDirection();
+  const parentDirection = useInheritedFlexDirection();
   const isDebugMode = useDebugMode();
   const rawWidth = getImageSize(size);
   const sizeWidth = rawWidth === "unset" ? undefined : getActualSize(rawWidth);

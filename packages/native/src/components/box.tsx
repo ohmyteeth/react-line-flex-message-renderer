@@ -3,6 +3,7 @@ import {
   getActualSize,
   getBorderRadius,
   getBorderWidth,
+  getFlexStyles,
   getMarginSize,
   getOffset,
   getPaddingSize,
@@ -13,7 +14,7 @@ import {
 } from "@ohmyteeth/line-flex-message-renderer-core";
 import React from "react";
 import { TouchableOpacity, View, type ViewStyle } from "react-native";
-import { ParentFlexDirectionProvider, useParentFlexDirection } from "../hooks/useParentFlexDirection.js";
+import { InheritedFlexConfiguration, useInheritedFlexDirection, useInheritedFlexLayout } from "../hooks/useInheritedFlexConfiguration.js";
 import { useDebugMode } from "../context/debug.js";
 
 export const Box = ({
@@ -51,7 +52,8 @@ export const Box = ({
       onClick?.(action);
     }
   };
-  const parentDirection = useParentFlexDirection();
+  const parentDirection = useInheritedFlexDirection();
+  const parentLayout = useInheritedFlexLayout();
   const isDebugMode = useDebugMode();
   const ownDirection = layout === "vertical" ? "column" : "row";
 
@@ -61,17 +63,7 @@ export const Box = ({
       : layout === "horizontal"
         ? { flexDirection: "row", columnGap: getActualSize(getSpacingSize(spacing)) }
         : { flexDirection: "column", rowGap: getActualSize(getSpacingSize(spacing)) }),
-    // flexBasis of 0 only makes sense along the parent's main axis when that axis has a definite total to
-    // distribute — true for "row" parents here (bubble width is always fixed), but not for "column"
-    // parents (bubble height is always auto/content-driven). In a "column" parent, flexBasis:0 makes this
-    // box contribute nothing to that auto-height calculation, collapsing the whole ancestor chain to 0.
-    ...(flex !== undefined
-      ? {
-        flexGrow: flex === 0 ? 0 : flex,
-        flexShrink: 0,
-        flexBasis: flex === 0 || parentDirection === "column" ? "auto" : 0,
-      }
-      : { flexShrink: 1 }),
+    ...getFlexStyles({ flex, layout: parentLayout, direction: parentDirection }),
     width: getActualSize(width) ?? (layout === "baseline" ? "100%" : undefined),
     maxWidth: getActualSize(maxWidth),
     height: getActualSize(height),
@@ -112,22 +104,22 @@ export const Box = ({
   if (action) {
     return (
       <TouchableOpacity style={containerStyle} onPress={handleClick}>
-        <ParentFlexDirectionProvider direction={ownDirection}>
+        <InheritedFlexConfiguration layout={layout} direction={ownDirection}>
           {contents.map((content, i) => (
             <React.Fragment key={i}>{renderComponent(content, onClick)}</React.Fragment>
           ))}
-        </ParentFlexDirectionProvider>
+        </InheritedFlexConfiguration>
       </TouchableOpacity>
     );
   }
 
   return (
     <View style={containerStyle}>
-      <ParentFlexDirectionProvider direction={ownDirection}>
+      <InheritedFlexConfiguration layout={layout} direction={ownDirection}>
         {contents.map((content, i) => (
           <React.Fragment key={i}>{renderComponent(content, onClick)}</React.Fragment>
         ))}
-      </ParentFlexDirectionProvider>
+      </InheritedFlexConfiguration>
     </View>
   );
 };
