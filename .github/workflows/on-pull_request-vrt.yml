@@ -130,7 +130,7 @@ jobs:
             !packages/native-samples/__vrt__/ios/__diffs__/
 
   android:
-    name: Android (Pixel 10 Pro, API 37.2)
+    name: Android (Pixel 10 Pro, API 37)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:
@@ -179,10 +179,14 @@ jobs:
       - name: Run VRT
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
-          api-level: "37.2"
-          target: google_apis_playstore_ps16k
+          # API 37.1 and later only ship 16 KB page size (ps16k) images, which never came online on the runner.
+          api-level: "37.0"
+          target: google_apis
           arch: x86_64
           avd-name: vrt
+          cores: 4
+          ram-size: 4096M
+          emulator-boot-timeout: 900
           # The runner's avdmanager does not know the pixel_10_pro profile, so give the AVD its screen directly.
           pre-emulator-launch-script: |
             sed -i -E '/^(hw\.lcd\.(width|height|density)|skin\.[a-z]+)=/d' "$ANDROID_AVD_HOME/vrt.avd/config.ini"
