@@ -1,10 +1,10 @@
 import { getActualSize, getMarginSize, type SeparatorComponent } from "@ohmyteeth/line-flex-message-renderer-core";
 import { View } from "react-native";
-import { useParentFlexDirection } from "../hooks/useParentFlexDirection.js";
+import { useInheritedFlexDirection } from "../hooks/useInheritedFlexConfiguration.js";
 import { useDebugMode } from "../context/debug.js";
 
 export const Separator = ({ margin, color }: SeparatorComponent) => {
-  const parentDirection = useParentFlexDirection();
+  const parentDirection = useInheritedFlexDirection();
   const isDebugMode = useDebugMode();
 
   return (

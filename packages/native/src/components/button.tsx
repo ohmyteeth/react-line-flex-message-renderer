@@ -7,8 +7,8 @@ import {
   type ClickHandler,
 } from "@ohmyteeth/line-flex-message-renderer-core";
 import { Text, TouchableOpacity as Touchable, View } from "react-native";
-import { useParentFlexDirection } from "../hooks/useParentFlexDirection.js";
 import { useDebugMode } from "../context/debug.js";
+import { useInheritedFlexDirection } from "../hooks/useInheritedFlexConfiguration.js";
 
 export const Button = ({
   action,
@@ -27,7 +27,7 @@ export const Button = ({
   style,
   onClick,
 }: ButtonComponent & { onClick?: ClickHandler | undefined }) => {
-  const parentDirection = useParentFlexDirection();
+  const parentDirection = useInheritedFlexDirection();
   const isDebugMode = useDebugMode();
   const handleClick = () => {
     if (action) {
