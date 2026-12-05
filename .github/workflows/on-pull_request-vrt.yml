@@ -194,9 +194,14 @@ jobs:
           # ja-JP for the same reason as the iOS simulator: CJK glyphs follow the locale.
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -change-locale ja-JP
           working-directory: packages/native-samples
-          # Each line runs in its own shell. `-g` grants the local network permission that Android 17 asks for.
+          # Each line runs in its own shell.
+          # `-change-locale` sets persist.sys.locale after boot and then restarts the framework, so wait until it is back.
+          # `-g` grants the local network permission that Android 17 asks for.
           script: |
-            adb install -g android/app/build/outputs/apk/debug/app-debug.apk
+            timeout 300 sh -c 'until [ "$(adb shell getprop persist.sys.locale | tr -d "\r")" = ja-JP ]; do sleep 2; done'
+            sleep 15
+            timeout 300 sh -c 'until adb shell pm path android > /dev/null 2>&1; do sleep 2; done'
+            timeout 300 sh -c 'until adb install -g android/app/build/outputs/apk/debug/app-debug.apk; do sleep 5; done'
             adb reverse tcp:8081 tcp:8081
             adb shell monkey -p com.natsuneko.reactnativelineflexmessagerenderersample -c android.intent.category.LAUNCHER 1
             pnpm vrt:android $VRT_ARGS
