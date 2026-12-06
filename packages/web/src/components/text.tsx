@@ -67,10 +67,19 @@ export const Text = ({
     ...(align === "center" || (align === "end" && flex !== 0) ? { width: "100%" } : {}),
   } as React.CSSProperties;
 
+  const lines = text?.split(/\r?\n/) ?? [];
+
+
   if (text) {
     return (
       <div style={computedStyles} onClick={handleClick}>
-        <p className={styles.text}>{text}</p>
+        <p className={styles.text}>
+          {lines.map((line, index) => (
+            <React.Fragment key={index}>
+              {line}<br />
+            </React.Fragment>
+          ))}
+        </p>
       </div>
     );
   }
