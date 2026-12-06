@@ -27,6 +27,8 @@ export const Bubble = ({
     }
   };
 
+  const hasBodyPadding = !body?.paddingAll && !body?.paddingBottom && !body?.paddingEnd && !body?.paddingStart && !body?.paddingTop;
+
   return (
     <div
       className={clsx(styles.bubble, styles[size ?? "mega"])}
@@ -64,12 +66,10 @@ export const Bubble = ({
               styles.body,
               hasHeader && !body.paddingAll && styles["body-with-header"],
               hasHero && styles["body-with-hero"],
-              hasFooter && styles["body-with-footer"],
-              !body.paddingAll && styles["with-padding"],
-            )}
+              hasFooter && styles["body-with-footer"],)}
             style={{ backgroundColor: s?.body?.backgroundColor ?? "#fff" }}
           >
-            {renderComponent(body, onClick)}
+            {renderComponent({ ...body, ...(hasBodyPadding ? { paddingAll: "20px" } : {}) }, onClick)}
           </div>
         )}
 
