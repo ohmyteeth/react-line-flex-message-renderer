@@ -33,13 +33,6 @@ jobs:
       - name: Type-check
         run: pnpm typecheck
 
-      - name: Pack packages
-        run: |
-          mkdir publish
-          pnpm --filter @ohmyteeth/line-flex-message-renderer-core pack --pack-destination publish
-          pnpm --filter @ohmyteeth/react-line-flex-message-renderer pack --pack-destination publish
-          pnpm --filter @ohmyteeth/react-native-line-flex-message-renderer pack --pack-destination publish
-
       - name: Select npm dist-tag
         id: dist-tag
         shell: bash
@@ -51,7 +44,4 @@ jobs:
           fi
 
       - name: Publish
-        run: |
-          npm publish ./publish/ohmyteeth-line-flex-message-renderer-core-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
-          npm publish ./publish/ohmyteeth-react-line-flex-message-renderer-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
-          npm publish ./publish/ohmyteeth-react-native-line-flex-message-renderer-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
+        run: pnpm -r publish --access public --tag "${{ steps.dist-tag.outputs.name }}" --no-git-checks
