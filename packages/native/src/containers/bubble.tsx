@@ -45,7 +45,10 @@ export const Bubble = ({
     ...(size === "kilo" && Styles.kiloInner),
     ...(size === "mega" && Styles.megaInner),
     ...(size === "giga" && Styles.gigaInner),
+    ...(size === undefined && Styles.megaInner)
   };
+
+  const hasBodyPadding = !body?.paddingAll && !body?.paddingBottom && !body?.paddingEnd && !body?.paddingStart && !body?.paddingTop;
 
   const Component = action ? TouchableOpacity : View;
   return (
@@ -83,11 +86,10 @@ export const Bubble = ({
               // paddings stack (this wrapper's 20px plus the body Box's own), roughly doubling the gap.
               ...(hasHero && size !== "micro" && Styles.bodyWithHero),
               ...(hasFooter && Styles.bodyWithFooter),
-              ...((!body.paddingAll && !body.paddingBottom && !body.paddingEnd && !body.paddingStart && !body.paddingTop) && Styles.withPadding),
               backgroundColor: styles?.body?.backgroundColor ?? "#fff",
             }}
           >
-            {renderComponent(body, onClick)}
+            {renderComponent({ ...body, ...(hasBodyPadding ? { paddingAll: "20px" } : {}) }, onClick)}
           </View>
         )}
 
@@ -169,9 +171,6 @@ const Styles = StyleSheet.create({
   },
   body: {
     flexGrow: 1,
-  },
-  withPadding: {
-    padding: 20,
   },
   bodyWithHeader: {
     padding: 20,

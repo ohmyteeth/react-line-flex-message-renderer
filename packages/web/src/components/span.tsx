@@ -1,4 +1,5 @@
 import { getIconSize, type SpanComponent } from "@ohmyteeth/line-flex-message-renderer-core";
+import React from "react";
 
 export const Span = ({ text, color, size, weight, style, decoration }: SpanComponent) => {
   const computedStyles: React.CSSProperties = {
@@ -9,5 +10,12 @@ export const Span = ({ text, color, size, weight, style, decoration }: SpanCompo
     textDecoration: decoration !== "none" ? decoration : undefined,
   };
 
-  return <span style={computedStyles}>{text}</span>;
+  const lines = text?.split(/\r?\n/) ?? [];
+  return <span style={computedStyles}>
+    {lines.map((line, index) => (
+      <React.Fragment key={index}>
+        {line}<br />
+      </React.Fragment>
+    ))}
+  </span>;
 };
