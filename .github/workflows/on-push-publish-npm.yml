@@ -52,6 +52,6 @@ jobs:
 
       - name: Publish
         run: |
-          npm publish publish/ohmyteeth-line-flex-message-renderer-core-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
-          npm publish publish/ohmyteeth-react-line-flex-message-renderer-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
-          npm publish publish/ohmyteeth-react-native-line-flex-message-renderer-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
+          npm publish ./publish/ohmyteeth-line-flex-message-renderer-core-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
+          npm publish ./publish/ohmyteeth-react-line-flex-message-renderer-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
+          npm publish ./publish/ohmyteeth-react-native-line-flex-message-renderer-*.tgz --access public --tag "${{ steps.dist-tag.outputs.name }}"
